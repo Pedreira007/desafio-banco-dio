@@ -1,0 +1,18 @@
+CREATE DATABASE DesafioBancoDIO;
+GO
+
+USE DesafioBancoDIO;
+GO
+
+CREATE TABLE Cliente (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Nome VARCHAR(100) NOT NULL,
+    Email VARCHAR(100)
+);
+
+CREATE TABLE Pedido (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    ClienteId INT,
+    DataPedido DATETIME,
+    FOREIGN KEY (ClienteId) REFERENCES Cliente(Id)
+);
